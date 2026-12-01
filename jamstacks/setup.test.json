@@ -1,0 +1,28 @@
+{
+  "domain": "brampton-spoke.example",
+  "values": {
+    "name": "Brampton & Spoke Cycles",
+    "timeZone": "Europe/London",
+    "description": "Bicycle servicing, wheel building and e-bike repairs from our Bristol workshop.",
+    "headline": "True wheels. Crisp gears. Silent brakes.",
+    "introduction": "Independent bicycle mechanics offering café-stop safety checks, wheel truing and Bosch & Shimano e-bike servicing across Bristol.",
+    "email": "bench@bramptonspoke.example",
+    "phone": "+44 117 496 0284",
+    "address": {
+      "streetAddress": "14 St Nicholas Street",
+      "addressLocality": "Bristol",
+      "addressRegion": "",
+      "postalCode": "BS1 1UG",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "08:30–17:30",
+      "tuesday": "08:30–17:30",
+      "wednesday": "08:30–17:30",
+      "thursday": "08:30–19:00",
+      "friday": "08:30–17:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

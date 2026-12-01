@@ -1,0 +1,23 @@
+{
+  "name": "Copper Cadence Cycles",
+  "description": "A brazed-copper and workshop-pegboard theme for bike shops: a signature lacing wheel whose copper spokes tension up to show what each tune-up covers, packages as service tags hung on a handlebar rail, an explorable e-bike cutaway, an à la carte repair board on pegboard, live open-now hours, a workshop lead-time board and a Jamstacks contact component for workshop enquiries.",
+  "tech": "next",
+  "type": "bikeshop",
+  "style": "industrial",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "49421679aa5b50593acc56f95e834287a0db8ccd97b95af29d7463bd7e3a4754"
+  }
+}

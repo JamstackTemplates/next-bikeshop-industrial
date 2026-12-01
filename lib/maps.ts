@@ -1,9 +1,4 @@
-// Google Maps links and embed. None of these need an API key or account:
-// - search/directions links use Google's documented Maps URLs (https://developers.google.com/maps/documentation/urls);
-// - the embed uses Google's keyless map embed, in the form google.com/maps?q=…&output=embed redirects to
-//   (linking it directly saves visitors a redirect). For the officially supported Maps Embed API,
-//   create a free browser key restricted to your domain and swap `mapEmbedUrl` for
-//   `https://www.google.com/maps/embed/v1/place?key=YOUR_KEY&q=...`.
+// Map links and embed helpers. None require an API key or account.
 
 export function mapEmbedUrl(query: string, zoom = 16): string {
   // `!` separates fields in the pb parameter, so it must be escaped inside the query.
@@ -17,4 +12,8 @@ export function mapSearchUrl(query: string): string {
 
 export function mapDirectionsUrl(query: string): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+}
+
+export function osmSearchUrl(query: string): string {
+  return `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
 }

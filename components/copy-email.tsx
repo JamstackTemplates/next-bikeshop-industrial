@@ -28,7 +28,7 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className="button button-quiet" onClick={copy}>
+      <button type="button" className="button-ghost text-sm" onClick={copy}>
         Copy address
       </button>
       <span className="copy-status text-[.9375rem] text-muted" role="status" aria-live="polite">

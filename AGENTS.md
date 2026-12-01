@@ -81,3 +81,23 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+## Site file ownership
+
+- `site.config.json`: single source for `name`, `description`, `domain`, `timeZone` and Jamstacks site settings.
+- `content/business.ts`: setup literals (`headline`, `publicEmail`, `publicPhone`, `mapAddress`, `locationNote`, `openingSchedule`) and `business` (`leadTimeDays`).
+- `content/packages.ts`: `checklistItems` and `packages` (prices, turnaround, availability, featured, inclusions).
+- `content/repairs.ts`: `REPAIR_CATEGORIES` and `repairs` (prices, units, availability, notes).
+- `app/page.tsx`, `app/tune-ups/page.tsx`, `app/e-bikes/page.tsx`, `app/workshop/page.tsx`, `app/contact/page.tsx`, `app/not-found.tsx`: verbatim page prose, headings and calls to action.
+- `components/art/*`: bespoke inline SVG artwork with no business-specific text.
+- `components/lacing-wheel-comparator.tsx`, `components/ebike-explorer.tsx`, `components/open-badge.tsx`: client components for interactive/time-dependent browser behavior.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

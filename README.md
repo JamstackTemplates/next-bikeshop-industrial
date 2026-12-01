@@ -1,69 +1,55 @@
-# JamstackTemplates Next.js starter
+# Copper Cadence Cycles (`next-bikeshop-industrial`)
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A brazed-copper and workshop-pegboard Next.js static website template for an independent bicycle shop
+and service workshop. All sample business details are fictitious. This website is self-contained and
+does not depend on the starter or portal repository at runtime.
 
-## Build your website
-
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
-
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
+Local development requires Node 24 or later and npm. To preview locally, run `npm ci` and `npm run dev`
+from the repository root.
 
 ## Pages
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Home: work-stand hero, hanging tune-up tags, compact Lacing Wheel, e-bikes band, shop workflow, workshop board & `BicycleStore` JSON-LD |
+| `/tune-ups/` | Full tune-up tags, Lacing Wheel + complete printed service sheet, parts-quote job ticket and FAQ |
+| `/e-bikes/` | Interactive e-bike cutaway explorer, E-bike Service spec plate, Class 1–3 plates, battery care gauge and safety limits |
+| `/workshop/` | Pegboard à la carte repair board, work-order steps, bike silhouettes and Find us with weekly hours |
+| `/contact/` | Hosted Jamstacks support form when configured, visible email fallback and message checklist |
+| `/404.html` | Dropped-chain static error page with tag links |
 
 ## Make it yours
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
+| `site.config.json` | Public business `name` (used everywhere), `description`, `domain`, `timeZone` (`America/New_York`) and Jamstacks form settings |
+| `content/business.ts` | Workshop `email`, `phone`, `address`, `locationNote`, weekly `hours` and `leadTimeDays` (most frequent owner edit) |
+| `content/packages.ts` | Tune-up `packages` (`priceUsd`, `turnaroundDays`, `available`, `featured`, `includes`) and the 16 `checklistItems` |
+| `content/repairs.ts` | À la carte `repairs` (`priceUsd`, `unit`, `available`, `note`) and `REPAIR_CATEGORIES` |
+| `app/page.tsx`, `app/<route>/page.tsx` | Page-specific copy such as the hero headline, intros, FAQ answers and labels |
+| `app/tailwind.input.css` | Brazed-copper & concrete colour tokens, pegboard/steel/ticket textures and print/motion rules |
+| `components/art/*` | Bespoke inline SVG workshop artwork (no business-specific text) |
+| `lib/structured-data.ts` | `BicycleStore` schema.org JSON-LD derived from `site.config.json`, `content/business.ts` and `content/packages.ts` |
 | `app/sitemap.ts` | Public routes; update when adding a page |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+### Common owner edits
 
-## Appearance and optional local-business features
+- **Update workshop lead time:** edit `leadTimeDays` in `content/business.ts`. Both the hero tag chip and the Workshop board update automatically.
+- **Change a tune-up price or pause a package:** edit `priceUsd`, `turnaroundDays` or `available` in `content/packages.ts`. Home tags, the Lacing Wheel hub, the `/tune-ups/` service sheet, the `/e-bikes/` spec plate and `OfferCatalog` JSON-LD all update from that single file.
+- **Update or pause an à la carte repair:** edit `priceUsd`, `available` or `note` in `content/repairs.ts`. Unavailable repairs hang face-down on the pegboard with their `note` visible (and validation requires a `note` when `available` is `false`).
+- **Rename the shop:** change `name` in `site.config.json`. The header head badge, footer badge, `<title>`, metadata and JSON-LD all read from it.
+- **Hide optional details:** leave `phone`, `address.street`, `locationNote` or `hours` blank/empty in `content/business.ts` to hide those blocks cleanly.
 
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
+## Appearance and fonts
 
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+The design pairs self-hosted OFL fonts installed via npm (`@fontsource/squada-one`,
+`@fontsource-variable/chivo` and `@fontsource-variable/fira-code`) with Tailwind CSS v4 tokens in
+`app/tailwind.input.css` for light, automatic-dark and explicit-dark modes using `jamstacks`'s
+`ThemeProvider`, `ThemeScript` and `DarkModeToggle`.
+
+Live open-now status (`components/open-badge.tsx`) runs only in the browser in `site.config.json`'s
+IANA `timeZone` and refreshes every minute; static/no-JS output stays neutral. Same-day intervals
+only: overnight hours fail validation.
 
 ## Public configuration
 

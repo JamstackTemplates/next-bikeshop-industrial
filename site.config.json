@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Copper Cadence Cycles",
+  "description": "Compare tune-up packages, explain e-bike servicing, and take workshop enquiries.",
+  "domain": "next-bikeshop-industrial.jamstacks.net",
+  "timeZone": "America/New_York",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"
