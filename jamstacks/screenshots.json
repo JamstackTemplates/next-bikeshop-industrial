@@ -1,22 +1,22 @@
 {
   "templateId": "next-bikeshop-industrial",
-  "capturedAt": "2026-12-01T17:45:54.646Z",
   "viewport": {
     "width": 1440,
     "height": 900
   },
+  "fullPage": false,
   "captures": [
     {
       "mode": "light",
+      "sha256": "17a89caa7849ff00e1f27ac8ec10154e1a8c4a16c224deb3f36900c34e74986f",
       "file": "jamstacks/home-light.jpg",
-      "bytes": 198056,
-      "sha256": "14b93ad4722552525675f524d3cf876942aeadfccfe8e23c30068475022fb1ca"
+      "bytes": 221098
     },
     {
       "mode": "dark",
+      "sha256": "663898820662c43132d35c7408b33a0e87d45f4120a806f3392b239172e648f2",
       "file": "jamstacks/home-dark.jpg",
-      "bytes": 160339,
-      "sha256": "d05e8d4a60072c6c3d2675e88d1eda92ef5abb98fc7bd8775b6848b589144041"
+      "bytes": 178960
     }
   ]
 }
